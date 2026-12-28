@@ -1,0 +1,110 @@
+% ============================================================
+%  preamble.tex  -  packages, layout, custom environments
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[english]{babel}
+\usepackage{csquotes}
+
+% ---------- Layout ----------
+\usepackage[a4paper,inner=30mm,outer=25mm,top=30mm,bottom=30mm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{emptypage}      % blank pages are really empty
+
+% ---------- Math & science ----------
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{siunitx}
+\usepackage{bm}
+
+% ---------- Graphics, tables, floats ----------
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{booktabs,array,longtable,multirow}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+% ---------- Lists, code, boxes ----------
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{epigraph}
+
+% ---------- Index ----------
+\usepackage{makeidx}
+\makeindex
+
+% ---------- Bibliography ----------
+\usepackage[backend=biber,style=numeric,sorting=nyt,maxbibnames=6]{biblatex}
+\addbibresource{backmatter/references.bib}
+
+% ---------- Hyperlinks (load late) ----------
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={\booktitle{} -- Reading Notes},
+  pdfauthor={\noteauthor},
+  colorlinks=true, linkcolor=NavyBlue, citecolor=OliveGreen, urlcolor=RoyalBlue
+}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+% ---------- Header / footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\nouppercase{\leftmark}}
+\fancyhead[RO]{\small\nouppercase{\rightmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Chapter style ----------
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{NavyBlue}}
+  {\filleft\Large\chaptertitlename\ \Huge\thechapter}{10pt}{\Huge\filleft}
+\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
+
+% ---------- Theorem-like environments ----------
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{example}{Example}[chapter]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% ---------- Note-taking boxes ----------
+\newtcolorbox{keypoint}[1][Key Takeaways]{colback=NavyBlue!5,colframe=NavyBlue!75!black,fonttitle=\bfseries,title=#1,breakable}
+\newtcolorbox{summarybox}[1][Chapter Summary]{colback=Green!5,colframe=Green!50!black,fonttitle=\bfseries,title=#1,breakable}
+\newtcolorbox{mynote}[1][My Note]{colback=Goldenrod!10,colframe=Goldenrod!80!black,fonttitle=\bfseries,title=#1,breakable}
+\newtcolorbox{warningbox}[1][Caution]{colback=Red!5,colframe=Red!70!black,fonttitle=\bfseries,title=#1,breakable}
+\newtcolorbox{questionbox}[1][Review Questions]{colback=Plum!5,colframe=Plum!70!black,fonttitle=\bfseries,title=#1,breakable}
+\newtcolorbox{actionbox}[1][Action Items]{colback=Cyan!5,colframe=Cyan!60!black,fonttitle=\bfseries,title=#1,breakable}
+
+% Quote with page reference:  \bookquote{text}{page}
+\newcommand{\bookquote}[2]{\begin{quote}\itshape``#1''\hfill\upshape\small(p.~#2)\end{quote}}
+% Page-reference marker in the margin-free style:  \pg{45}
+\newcommand{\pg}[1]{\textsuperscript{[p.~#1]}}
+% Index shortcut: term appears in text AND index
+\newcommand{\ix}[1]{\emph{#1}\index{#1}}
+% Handy TODO marker
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+% ---------- Code listings ----------
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,numbers=left,numberstyle=\tiny,keywordstyle=\color{NavyBlue}\bfseries,commentstyle=\color{OliveGreen}}
+
+% ---------- Graphics path ----------
+\graphicspath{{images/}
+  {images/ch_01-images/}{images/ch_02-images/}{images/ch_03-images/}{images/ch_04-images/}{images/ch_05-images/}
+  {images/ch_06-images/}{images/ch_07-images/}{images/ch_08-images/}{images/ch_09-images/}{images/ch_10-images/}}

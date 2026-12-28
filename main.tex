@@ -1,0 +1,69 @@
+% ============================================================
+%  main.tex  -  Book Notes Template
+%  Build:  latexmk -pdf main
+%  Manual: pdflatex main -> biber main -> makeindex main -> pdflatex main (x2)
+% ============================================================
+\documentclass[11pt,a4paper,twoside,openright]{book}
+
+\input{metadata}
+\input{preamble}
+
+% Optional: compile only some chapters, e.g.
+% \includeonly{chapters/ch_01,chapters/ch_02}
+
+\begin{document}
+
+% ---------------- FRONT MATTER ----------------
+\frontmatter
+\pagestyle{empty}
+\input{frontmatter/titlepage}
+\cleardoublepage
+\input{frontmatter/dedication}
+\pagestyle{fancy}
+\include{frontmatter/bookinfo}
+\include{frontmatter/preface}
+\include{frontmatter/acknowledgements}
+
+\tableofcontents
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+\include{frontmatter/abbreviations}
+
+% ---------------- MAIN MATTER ----------------
+\mainmatter
+\include{chapters/ch_01}
+\include{chapters/ch_02}
+\include{chapters/ch_03}
+\include{chapters/ch_04}
+\include{chapters/ch_05}
+\include{chapters/ch_06}
+\include{chapters/ch_07}
+\include{chapters/ch_08}
+\include{chapters/ch_09}
+\include{chapters/ch_10}
+
+% ---------------- APPENDICES ----------------
+\appendix
+\include{backmatter/appendix_A}
+\include{backmatter/appendix_B}
+\include{backmatter/appendix_C}
+
+% ---------------- BACK MATTER ----------------
+\backmatter
+\include{backmatter/glossary}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography}
+\printbibliography[title={Bibliography}]
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Index}
+\printindex
+
+\end{document}
